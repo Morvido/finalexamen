@@ -1,0 +1,43 @@
+@startuml
+interface Figura {
+  +calcularArea(): double
+}
+
+class Circulo {
+  -radio: double
+  +Circulo(radio: double)
+  +calcularArea(): double
+}
+
+class Rectangulo {
+  -base: double
+  -altura: double
+  +Rectangulo(base: double, altura: double)
+  +calcularArea(): double
+}
+
+class Triangulo {
+  -base: double
+  -altura: double
+  +Triangulo(base: double, altura: double)
+  +calcularArea(): double
+}
+
+class Pentagono {
+  -lado: double
+  -apotema: double
+  +Pentagono(lado: double, apotema: double)
+  +calcularArea(): double
+}
+
+class CalculadoraDeAreas {
+  +calcularAreaTotal(figuras: List<Figura>): double
+  +calcularAreaTotalStream(figuras: List<Figura>): double
+}
+
+Figura <|.. Circulo
+Figura <|.. Rectangulo
+Figura <|.. Triangulo
+Figura <|.. Pentagono
+CalculadoraDeAreas --> Figura : usa
+@enduml
